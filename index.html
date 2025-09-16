@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How People Use ChatGPT: An Infographic for Educators</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fffbeb; /* A warm, creamy background */
+        }
+        .card {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #fde68a; /* Amber border */
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .icon-bg {
+            background-color: #d1fae5; /* Light emerald background for icons */
+            border-radius: 0.75rem;
+            padding: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Chat Widget Styles */
+        #chat-bubble {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: #065f46; /* Darker Emerald */
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease;
+            z-index: 999;
+        }
+        #chat-bubble:hover {
+            transform: scale(1.1);
+        }
+        #chat-widget {
+            position: fixed;
+            bottom: 6.5rem;
+            right: 2rem;
+            width: 375px;
+            max-width: 90vw;
+            height: 500px;
+            max-height: 70vh;
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform-origin: bottom right;
+            z-index: 998;
+        }
+        .hidden-widget {
+            opacity: 0;
+            transform: scale(0.9);
+            pointer-events: none;
+        }
+        .chat-loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #10b981;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="text-stone-800">
+
+    <div class="container mx-auto max-w-5xl p-4 sm:p-6 lg:p-8">
+
+        <!-- Header Section -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-emerald-800 leading-tight">How the World *Actually* Uses ChatGPT</h1>
+            <p class="mt-4 text-lg text-stone-600 max-w-3xl mx-auto">Key Insights for Educators from the NBER Working Paper 34255 (Sept 2025)</p>
+        </header>
+
+        <!-- Top Stats Section -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+            <div class="card flex flex-col items-center text-center">
+                <div class="icon-bg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                </div>
+                <h2 class="text-5xl font-bold text-emerald-800 mt-4">700 Million</h2>
+                <p class="text-stone-600 mt-2">Weekly active users by July 2025, representing ~10% of the global adult population.</p>
+            </div>
+            <div class="card flex flex-col items-center text-center">
+                <div class="icon-bg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
+                </div>
+                <h2 class="text-5xl font-bold text-emerald-800 mt-4">2.5 Billion+</h2>
+                <p class="text-stone-600 mt-2">Messages sent *per day*. This platform is a primary channel for information and creation.</p>
+            </div>
+        </section>
+
+        <!-- Work vs. Life Balance Section -->
+        <section class="card mb-12">
+            <h3 class="text-2xl font-bold text-center mb-6">Work vs. Life: Where is ChatGPT Used?</h3>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+                <div class="text-center">
+                    <div class="text-6xl font-extrabold text-emerald-600">73%</div>
+                    <div class="text-lg font-semibold mt-2">Non-Work Related</div>
+                    <p class="text-sm text-stone-500 max-w-xs">Personal learning, creative ideation, practical advice, and curiosity.</p>
+                </div>
+                <div class="w-full md:w-auto h-1 md:h-24 bg-stone-200 rounded-full"></div>
+                <div class="text-center">
+                    <div class="text-6xl font-extrabold text-orange-600">27%</div>
+                    <div class="text-lg font-semibold mt-2">Work Related</div>
+                     <p class="text-sm text-stone-500 max-w-xs">Writing emails, coding, summarizing documents, and professional tasks.</p>
+                </div>
+            </div>
+            <div class="mt-8 p-4 bg-emerald-50 border-l-4 border-emerald-500 rounded-r-lg">
+                <p class="font-semibold text-emerald-800">Educator's Insight:</p>
+                <p class="text-emerald-700">The growth in non-work usage is outpacing work-related usage. Students are integrating AI into their daily lives for learning and problem-solving far beyond the classroom.</p>
+            </div>
+        </section>
+
+        <!-- Top 3 Use Cases Section -->
+        <section class="mb-12">
+            <h3 class="text-2xl font-bold text-center mb-6">The Three Pillars of ChatGPT Use (Nearly 80% of all activity)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Practical Guidance -->
+                <div class="card">
+                    <div class="icon-bg mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    </div>
+                    <h4 class="text-xl font-bold">1. Practical Guidance (29%)</h4>
+                    <p class="text-stone-600 mt-2">How-to advice, creative ideation, health & fitness tips, and personalized plans.</p>
+                    <div class="mt-4 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
+                        <p class="text-emerald-800 font-semibold text-2xl">10.2%</p>
+                        <p class="text-emerald-700 text-sm">...of ALL messages are for <span class="font-bold">Tutoring or Teaching</span>. It's a massive, informal education tool.</p>
+                    </div>
+                </div>
+                <!-- Writing -->
+                <div class="card">
+                    <div class="icon-bg mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                    </div>
+                    <h4 class="text-xl font-bold">2. Writing (24%)</h4>
+                    <p class="text-stone-600 mt-2">Producing emails, documents, and communications. The #1 use case at work (40%).</p>
+                    <div class="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-lg">
+                        <p class="text-amber-800 font-semibold text-2xl">2/3rds</p>
+                        <p class="text-amber-700 text-sm">...of writing tasks involve <span class="font-bold">modifying user text</span> (editing, summarizing, translating), not just creating from scratch.</p>
+                    </div>
+                </div>
+                <!-- Seeking Information -->
+                <div class="card">
+                    <div class="icon-bg mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                    </div>
+                    <h4 class="text-xl font-bold">3. Seeking Information (24%)</h4>
+                    <p class="text-stone-600 mt-2">Searching for facts about people, events, products, and recipes. A direct substitute for web search.</p>
+                    <div class="mt-4 p-3 bg-orange-50 border border-orange-200 rounded-lg">
+                       <p class="text-orange-800 font-semibold">Fastest Growing Category</p>
+                        <p class="text-orange-700 text-sm">Usage for seeking information grew from 14% to 24% in just one year.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Asking vs. Doing Section -->
+        <section class="card mb-12">
+             <h3 class="text-2xl font-bold text-center mb-6">User Intent: Are they "Asking" or "Doing"?</h3>
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="p-6 bg-stone-50 rounded-lg">
+                    <h4 class="text-xl font-bold text-stone-800">Asking (49%)</h4>
+                    <p class="text-stone-600 mt-2">Using the AI as an <span class="font-semibold">advisor</span>. Users seek information and guidance to make better decisions. This is the dominant use for knowledge work.</p>
+                    <p class="font-bold text-lg mt-3 text-emerald-600">Growing faster & rated higher quality.</p>
+                </div>
+                <div class="p-6 bg-stone-50 rounded-lg">
+                    <h4 class="text-xl font-bold text-stone-800">Doing (40%)</h4>
+                    <p class="text-stone-600 mt-2">Using the AI as a <span class="font-semibold">producer</span>. Users request a specific output to be created, like an email, code, or a summary.</p>
+                    <p class="font-bold text-lg mt-3 text-stone-600">The primary use at work is Writing.</p>
+                </div>
+             </div>
+             <div class="mt-8 p-4 bg-emerald-50 border-l-4 border-emerald-500 rounded-r-lg">
+                <p class="font-semibold text-emerald-800">Educator's Insight:</p>
+                <p class="text-emerald-700">Are we teaching students how to "Ask" effectively? The most valuable skill is not just getting an answer, but using AI to inform better thinking and decision-making.</p>
+            </div>
+        </section>
+
+        <!-- Demographics & Final Takeaways -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+            <div class="card">
+                <h3 class="text-xl font-bold mb-4">Who is the Typical User?</h3>
+                <ul class="space-y-4 text-stone-600">
+                    <li class="flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-emerald-500 mr-3 mt-1 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <div><strong class="text-stone-800">Younger Audience:</strong> Nearly half (46%) of adult usage comes from users aged 18-25, aligning with high school and university demographics.</div>
+                    </li>
+                    <li class="flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-emerald-500 mr-3 mt-1 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M15 21v-2a6 6 0 00-12 0v2" /></svg>
+                        <div><strong class="text-stone-800">Gender Gap Closing:</strong> While early adopters were disproportionately male, usage reached near-parity by mid-2025.</div>
+                    </li>
+                </ul>
+            </div>
+             <div class="card bg-emerald-800 text-white">
+                <h3 class="text-xl font-bold mb-4">3 Key Takeaways for Educators</h3>
+                <ul class="space-y-4 text-emerald-100">
+                    <li class="flex items-start">
+                        <strong class="mr-3 text-2xl font-bold text-emerald-300">1.</strong>
+                        <div><strong class="text-white">Embrace its role as a tutor.</strong> With 1 in 10 queries being educational, ChatGPT is already a primary homework helper. Integrate it into curricula as a brainstorming partner or concept explainer.</div>
+                    </li>
+                     <li class="flex items-start">
+                        <strong class="mr-3 text-2xl font-bold text-emerald-300">2.</strong>
+                        <div><strong class="text-white">Teach "Asking" over "Doing."</strong> The future of knowledge work is decision support. Focus pedagogy on critical thinking, prompt engineering, and verifying AI-generated information.</div>
+                    </li>
+                     <li class="flex items-start">
+                        <strong class="mr-3 text-2xl font-bold text-emerald-300">3.</strong>
+                        <div><strong class="text-white">Understand the "Revise & Edit" use case.</strong> Students are using AI to refine their own work, not just generate it. This shifts the conversation around academic integrity towards proper citation and acknowledging AI assistance.</div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <footer class="text-center mt-12 text-sm text-stone-500">
+            <p>This infographic summarizes findings from "How People Use ChatGPT" (NBER Working Paper 34255, Chatterji et al., Sept 2025).</p>
+        </footer>
+    </div>
+
+    <!-- Gemini Chat Widget -->
+    <div id="chat-bubble">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 3v-3H4a2 2 0 01-2-2V5z" />
+            <path d="M15 7v2a2 2 0 01-2 2H9.828l-1.766 1.767c.28.149.599.233.938.233h7a2 2 0 002-2V9a2 2 0 00-2-2h-1z" />
+        </svg>
+    </div>
+
+    <div id="chat-widget" class="hidden-widget">
+        <!-- Header -->
+        <div class="flex-shrink-0 bg-emerald-700 text-white p-4 flex justify-between items-center">
+            <h3 class="font-bold text-lg">Educator's AI Assistant</h3>
+            <button id="close-chat" class="text-white">&times;</button>
+        </div>
+        <!-- Messages -->
+        <div id="chat-messages" class="flex-grow p-4 overflow-y-auto bg-stone-50">
+            <div class="p-3 rounded-lg bg-emerald-100 text-emerald-900 max-w-xs text-sm">
+                Hi there! Ask me anything about the insights on this page.
+            </div>
+        </div>
+        <!-- Input -->
+        <div class="flex-shrink-0 p-3 border-t bg-white">
+            <form id="chat-form" class="flex gap-2">
+                <input type="text" id="chat-input" placeholder="Ask a question..." class="flex-grow border rounded-lg p-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <button type="submit" class="bg-emerald-600 text-white font-bold p-2 rounded-lg hover:bg-emerald-700 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const chatBubble = document.getElementById('chat-bubble');
+        const chatWidget = document.getElementById('chat-widget');
+        const closeChat = document.getElementById('close-chat');
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+        const chatMessages = document.getElementById('chat-messages');
+
+        const toggleChat = () => {
+            chatWidget.classList.toggle('hidden-widget');
+        };
+
+        chatBubble.addEventListener('click', toggleChat);
+        closeChat.addEventListener('click', toggleChat);
+
+        const systemPrompt = `You are an AI assistant for educators. Your knowledge is based on the key findings of the NBER Working Paper 34255, "How People Use ChatGPT". Use the following detailed summary to answer questions.
+
+        ### ABSTRACT
+        By July 2025, ChatGPT was used by 10% of the world's adult population. The initial male-dominated user base has shifted to a narrow gender gap. Usage is growing faster in lower-income countries. Non-work-related messages have grown from 53% to over 70% of all usage. The three most common topics are "Practical Guidance," "Seeking Information," and "Writing," accounting for nearly 80% of conversations. Writing is the dominant work-related task. The chatbot's main economic value comes from decision support in knowledge-intensive jobs.
+        
+        ### GROWTH
+        - Launched in Nov 2022, reached 700 million weekly active users by July 2025.
+        - Total daily messages grew over 5x between July 2024 and July 2025.
+        - Usage per active user has consistently grown within every user cohort.
+
+        ### WORK VS. NON-WORK USAGE
+        - Non-work messages grew from 53% (June 2024) to 73% (June 2025).
+        - This trend holds true for both new and existing user cohorts.
+
+        ### TOPICS OF CONVERSATION
+        - The top three topics are:
+          1.  **Practical Guidance** (29%): How-to advice, tutoring, creative ideation.
+          2.  **Writing** (24%): Editing, personal communication, translation, content generation.
+          3.  **Seeking Information** (24%): Fact-finding, recipes, product info.
+        - **Work-Related:** Writing is the #1 work task (40% of work messages). 2/3rds of this is modifying user text.
+        - **Education:** "Tutoring or Teaching" accounts for 10.2% of ALL messages.
+        - **Technical Help** (including coding) is a small share (4.2%).
+        - **Self-Expression** (companionship, games) is also small (under 2.5%).
+
+        ### USER INTENT: ASKING VS. DOING
+        - **Asking (49%):** Seeking info/advice to inform decisions (using AI as an advisor).
+        - **Doing (40%):** Requesting the AI to perform a task and produce output.
+        - For work messages, "Doing" is more common (56%).
+        - "Asking" is growing faster and is rated as higher quality by users.
+
+        ### USER DEMOGRAPHICS
+        - **Gender:** The initial 80% male user base has closed, with slightly more users with female-coded names by June 2025.
+        - **Age:** Users 18-25 account for 46% of messages from adults. Older users have a higher share of work-related messages.
+        - **Country:** Disproportionately high growth in low- to middle-income countries.
+        - **Education & Occupation:** More educated users in professional/technical roles are more likely to use it for work. Their use cases are specialized (e.g., Writing for business, Technical Help for computer roles).
+
+        ### CONCLUSION
+        The paper highlights 8 key facts, emphasizing the growth of non-work use, the dominance of practical guidance and writing, the shift towards "Asking" for decision support, and the closing demographic gaps. The primary value for work is as a decision support tool.
+
+        When responding, keep your answers concise and directly related to this information. Be helpful and encouraging to educators. Do not use markdown formatting.`;
+        
+        const callGeminiAPI = async (userPrompt) => {
+            // Add user message to UI
+            const userMessageDiv = document.createElement('div');
+            userMessageDiv.className = 'flex justify-end mb-3';
+            userMessageDiv.innerHTML = `<div class="p-3 rounded-lg bg-emerald-600 text-white max-w-xs text-sm">${userPrompt}</div>`;
+            chatMessages.appendChild(userMessageDiv);
+
+            // Add loader
+            const loaderDiv = document.createElement('div');
+            loaderDiv.id = 'loader';
+            loaderDiv.className = 'flex justify-start mb-3';
+            loaderDiv.innerHTML = `<div class="p-3 rounded-lg bg-emerald-100"><div class="chat-loader"></div></div>`;
+            chatMessages.appendChild(loaderDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: userPrompt }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API error: ${response.status}`);
+                }
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+                let text = "I'm sorry, I encountered an issue. Please try again.";
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    // Replace newlines with <br> for HTML display, ensure no markdown is rendered.
+                    text = candidate.content.parts[0].text.replace(/\n/g, '<br>');
+                }
+                
+                // Remove loader and add AI response
+                document.getElementById('loader').remove();
+                const aiMessageDiv = document.createElement('div');
+                aiMessageDiv.className = 'flex justify-start mb-3';
+                aiMessageDiv.innerHTML = `<div class="p-3 rounded-lg bg-emerald-100 text-emerald-900 max-w-xs text-sm">${text}</div>`;
+                chatMessages.appendChild(aiMessageDiv);
+
+            } catch (error) {
+                console.error("Gemini API call failed:", error);
+                document.getElementById('loader').remove();
+                 const errorMessageDiv = document.createElement('div');
+                errorMessageDiv.className = 'flex justify-start mb-3';
+                errorMessageDiv.innerHTML = `<div class="p-3 rounded-lg bg-red-100 text-red-900 max-w-xs text-sm">Error: Could not get a response.</div>`;
+                chatMessages.appendChild(errorMessageDiv);
+            } finally {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        };
+
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const userInput = chatInput.value.trim();
+            if (userInput) {
+                callGeminiAPI(userInput);
+                chatInput.value = '';
+            }
+        });
+    </script>
+
+</body>
+</html>
+
